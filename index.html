@@ -60,8 +60,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hb{display:grid;grid-template-columns:86px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px;padding:4px 0}
 .hb i{display:block;height:11px;background:var(--k);border-radius:2px}
 .hb span:last-child{text-align:right;color:var(--m);font-size:14px}
-fieldset{border:0;border-top:1px solid var(--l);margin:0;padding:10px 0;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}
-fieldset legend{float:left;padding:0;font-weight:600}
+.lv{border-top:1px solid var(--l);margin:0;padding:10px 0;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}
+.lv b{font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .seg label{position:relative;text-align:center}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg span{display:block;border:1px solid var(--l);border-radius:6px;padding:8px 0;font-size:16px}
@@ -77,6 +77,9 @@ nav a{flex:1;max-width:160px;text-align:center;padding:15px 0;color:var(--m);tex
 nav a[aria-current]{color:var(--i);font-weight:600;box-shadow:inset 0 3px 0 var(--i)}
 #toast{position:fixed;z-index:3;inset:auto 14px 76px;max-width:560px;margin:auto;background:var(--k);color:var(--kt);border-radius:8px;padding:6px 8px 6px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 #toast button{color:inherit;text-decoration:underline;flex:none}
+select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--m) 50%),linear-gradient(135deg,var(--m) 50%,transparent 50%);background-position:right 16px center,right 10px center;background-size:6px 6px;background-repeat:no-repeat}
+.bar .row{flex-wrap:nowrap;flex:none}
+@media(max-width:360px){.form .two{grid-template-columns:minmax(0,1fr)}.clk{font-size:38px}}
 [hidden]{display:none!important}
 </style></head><body>
 <main id="app"></main>
@@ -312,7 +315,7 @@ exam(){
   '<h2>壓力很大的時候</h2><p>找導師、輔導室或信任的人聊聊，也可以撥 <b>1925</b> 安心專線，24 小時免費。</p><p class="m">考程與規定整理自大考中心 116 學年度考試簡章，如有異動，以<a href="https://www.ceec.edu.tw" style="color:inherit">大考中心網站</a>公告為準。</p>'}
 };
 function setup(){
-  return'<h1>'+(S.ready?'各科強弱':'先選各科的狀況')+'</h1><p class="m">較弱的科目會排多一點。</p>'+Object.keys(SUB).map(s=>'<fieldset><legend>'+nm(s)+'</legend><div class="seg">'+[['0','不考'],['3','較弱'],['2','普通'],['1','穩定']].map(([v,n])=>'<label><input type="radio" name="'+s+'" id="'+s+v+'" data-lv="'+s+'" value="'+v+'"'+((ui.lv||S.set.lv)[s]===v?' checked':'')+'><span>'+n+'</span></label>').join('')+'</div></fieldset>').join('')+
+  return'<h1>'+(S.ready?'各科強弱':'先選各科的狀況')+'</h1><p class="m">較弱的科目會排多一點。</p>'+Object.keys(SUB).map(s=>'<div class="lv" role="radiogroup" aria-label="'+nm(s)+'"><b>'+nm(s)+'</b><div class="seg">'+[['0','不考'],['3','較弱'],['2','普通'],['1','穩定']].map(([v,n])=>'<label><input type="radio" name="'+s+'" id="'+s+v+'" data-lv="'+s+'" value="'+v+'"'+((ui.lv||S.set.lv)[s]===v?' checked':'')+'><span>'+n+'</span></label>').join('')+'</div></div>').join('')+
   '<div class="row" style="margin:14px 0"><button class="go" data-a="make">'+(S.ready?'用新的強弱重排':'排出我的計畫')+'</button></div>'+
   (S.ready?'<h3>番茄鐘</h3><div class="form"><label>專注多久<select id="len">'+opt([15,25,40,50].map(n=>[n,n+' 分鐘']),S.set.len)+'</select></label></div><label class="ck2"><input type="checkbox" id="snd"'+(S.set.snd?' checked':'')+'>時間到時發出聲音</label><p style="margin-top:14px"><button class="ln" data-a="reset">清除全部資料</button></p>':'')+
   '<p class="m">不用登入。資料只存在這個瀏覽器裡，換手機、換瀏覽器或清除瀏覽資料就看不到。如果是從 LINE 點開的，建議先改用 Safari 或 Chrome 開啟再開始。</p>'+(S.ready?'':warn())}
