@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>學測倒數讀書計畫</title>
+<meta name="claude:search" content="116 學年度學測考前讀書規畫工具。學生選擇各科強弱，網頁自動排出每天的讀書任務，可修改、改天做、重排，並附番茄鐘、考前提醒、各科小秘訣、讀書紀錄與考程。米白紙張配深藍墨水，晚上換成深色，手機可用。也可稱為學測倒數、讀書計畫表。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// 晚上 7 點到早上 6 點，或手機本身是深色模式時，換成深色
+function night(){const h=new Date().getHours(),t=document.documentElement.dataset.theme;
+document.documentElement.classList.toggle('night',t?t==='dark':h>=19||h<6||matchMedia('(prefers-color-scheme: dark)').matches)}night();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--p:#f7f2e6;--i:#1c2f4f;--m:#5a6374;--l:#d6cdb8;--k:#1c2f4f;--kt:#f7f2e6;--s:#eee6d3}
+:root.night{color-scheme:dark;--p:#151c29;--i:#e9e1cf;--m:#a5abb6;--l:#344056;--k:#e0d3b4;--kt:#151c29;--s:#1f293a}
+html{scroll-padding:16px 0 180px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--p);color:var(--i);font:17px/1.65 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+main{max-width:640px;margin:auto;padding:26px 20px}
+h1,h2,.sf{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:500}
+h1,h2{font-size:25px;line-height:1.35;margin:0 0 12px}h2{margin-top:40px}h1+h2{margin-top:0}
+h3{font-size:17px;margin:26px 0 4px}p{margin:0 0 12px}
+.m{color:var(--m);font-size:14px}
+button,select,input{font:inherit;font-size:16px;color:inherit;min-height:44px}
+button{cursor:pointer;background:none;border:0;padding:8px 10px;color:var(--m);border-radius:6px}
+button.go{background:var(--k);color:var(--kt);padding:8px 18px}
+button.ln{border:1px solid var(--m);color:var(--i);padding:8px 16px}
+:focus-visible{outline:3px solid var(--i);outline-offset:2px}
+select,input[type=text]{width:100%;background:var(--p);border:1px solid var(--m);border-radius:6px;padding:8px 10px}
+.row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.top h1{margin:0}.num{font-size:64px;line-height:1;white-space:nowrap}.num small{font-size:20px}
+.say{font-size:21px;line-height:1.7;margin:26px 0}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bar h3{margin:0 0 6px;font-size:19px}
+ul,ol{margin:0;padding:0;list-style:none}
+.tk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;border-top:1px solid var(--l);padding:8px 0}
+.ck{width:44px;height:44px;padding:0;display:grid;place-items:center start}
+.ck i{width:26px;height:26px;border:1.5px solid var(--i);border-radius:4px;display:grid;place-items:center;font:700 18px/1 sans-serif;font-style:normal}
+[aria-pressed=true].ck i{background:var(--k);color:var(--kt)}
+.nm{display:block;width:100%;text-align:left;color:var(--i);padding:8px 0;font-size:17px;overflow-wrap:anywhere}
+.nm b{font-weight:600;margin-right:10px}.dn .nm{color:var(--m);text-decoration:line-through}
+.tips{list-style:decimal;padding:4px 0 8px 24px}.tips li{padding:4px 0}
+.box{background:var(--s);border-radius:12px;padding:16px;margin:16px 0}
+.box p:last-child{margin:0}
+.form{display:grid;gap:10px;padding:6px 0 12px}
+.form label{font-size:14px;color:var(--m);display:grid;gap:3px}
+.clk{font-size:44px;line-height:1.15;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--i);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.sw button{border-radius:0;color:var(--i)}.sw [aria-pressed=true]{background:var(--k);color:var(--kt)}
+.day{margin-top:26px}.sl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px;border-top:1px solid var(--l);padding:3px 0}
+.sl>button{padding:10px 0;text-align:left;font-size:15px;align-self:start;text-decoration:underline dotted;text-underline-offset:5px}
+.sl .no{padding:9px 0}.sc{background:var(--s)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips button{border:1px solid var(--l);padding:6px 13px;color:var(--i)}
+.chips [aria-pressed=true]{background:var(--k);color:var(--kt);border-color:var(--k)}
+.ex{display:grid;gap:4px}.ex button{text-align:left;border:1px dashed var(--m);color:var(--i);font-size:15px}
+.rm{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;border-top:1px solid var(--l);padding:6px 0}
+.rm>b{padding:9px 0;font-weight:600}.rm .nm{font-size:18px}
+.hb{display:grid;grid-template-columns:86px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.hb i{display:block;height:11px;background:var(--k);border-radius:2px}
+.hb span:last-child{text-align:right;color:var(--m);font-size:14px}
+fieldset{border:0;border-top:1px solid var(--l);margin:0;padding:10px 0;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}
+fieldset legend{float:left;padding:0;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg label{position:relative;text-align:center}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;border:1px solid var(--l);border-radius:6px;padding:8px 0;font-size:16px}
+.seg input:checked+span{background:var(--k);color:var(--kt);border-color:var(--k)}
+.seg input:focus-visible+span{outline:3px solid var(--i);outline-offset:2px}
+.ck2{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--l);padding:6px 0}
+.ck2 input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--k)}
+.et{display:grid;grid-template-columns:120px minmax(0,1fr);border-top:1px solid var(--l);padding:9px 0;font-variant-numeric:tabular-nums}
+.fx li{border-top:1px solid var(--l);padding:9px 0}
+summary{cursor:pointer;padding:10px 0;color:var(--m)}
+nav{position:fixed;z-index:2;inset:auto 0 0;background:var(--p);border-top:1px solid var(--l);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{flex:1;max-width:160px;text-align:center;padding:15px 0;color:var(--m);text-decoration:none;box-shadow:none}
+nav a[aria-current]{color:var(--i);font-weight:600;box-shadow:inset 0 3px 0 var(--i)}
+#toast{position:fixed;z-index:3;inset:auto 14px 76px;max-width:560px;margin:auto;background:var(--k);color:var(--kt);border-radius:8px;padding:6px 8px 6px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#toast button{color:inherit;text-decoration:underline;flex:none}
+[hidden]{display:none!important}
+</style></head><body>
+<main id="app"></main>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="主選單"><a href="#today">今天</a><a href="#plan">計畫</a><a href="#notes">筆記</a><a href="#exam">考試</a></nav>
+<script>
+{
+// ===== 可以直接修改的內容 =====
+const SAY={'2026-12-31':'今年最後一天，做完一件事就可以好好跨年。','2027-01-01':'新的一年，不用一口氣改變什麼，先坐下來就好。','2027-01-02':'不知道從哪裡開始，就從最短的那件事開始。','2027-01-03':'讀不完是正常的，選重要的讀就好。','2027-01-04':'昨天沒做完的，不用揹到今天。','2027-01-05':'今天公布試場，查好、記下來，就少一件要擔心的事。','2027-01-06':'看懂一題錯題，今天就有收穫。','2027-01-07':'別人讀到哪裡，跟你今天要讀什麼沒有關係。','2027-01-08':'累了就休息十分鐘，回來再接著讀。','2027-01-09':'模擬寫不好，是現在發現，不是考試那天才發現。','2027-01-10':'今天留一點時間，吃一頓不趕的飯。','2027-01-11':'會的題目再確認一次，也是在前進。','2027-01-12':'分心了沒關係，發現的時候回來就好。','2027-01-13':'今天只要把一件事做完，就算有前進。','2027-01-14':'有問題就去問，老師和同學都還在。','2027-01-15':'剩一個星期，照平常的步調走就好。','2027-01-16':'照考試的時間起床，讓身體先習慣。','2027-01-17':'從今天起少碰新的，多看自己錯過的。','2027-01-18':'覺得緊張，是因為你在乎，不代表你沒準備好。','2027-01-19':'翻翻考前提醒，那是專屬於你的重點整理。','2027-01-20':'今晚早一點睡，比多讀一小時划算。','2027-01-21':'證件和文具收好，剩下的交給明天。','2027-01-22':'先寫會的，不會的等一下再回來。','2027-01-23':'昨天考完的已經結束了，今天只看今天的。','2027-01-24':'走到這裡很不容易，考完好好睡一覺。'};
+const TIPS={
+chi:['國寫和國綜各占一半，別只顧著練選擇題。','國寫不用每次寫完整篇，花 10 分鐘列大綱也是練習。','準備 3 個自己的真實經驗，想好各能用在哪些題目。','練閱讀題時，在文章裡畫出答案的依據，找不到依據就先別選。','遇到很難的文章先跳過，把會的寫完再回來。'],
+eng:['單字分早、中、晚各看一次，比一次看很久好記。','翻譯先找出主詞和動詞，再用有把握的字寫，不硬拼難字。','作文動筆前先圈關鍵字、想好架構，一定要留時間寫結尾。','選文填空先看完整篇在講什麼，再決定答案。','選擇和混合題寫到 50 分鐘左右，就該準備換翻譯和作文了。'],
+ma:['訂正後隔一天，不看解答重算一次，算得出來才算會。','公式不要只背，每個配一題最基本的題目。','向量和空間的題目，先畫圖再列式子。','考試時想 2 分鐘沒頭緒，就先往下寫，等一下再回來。','非選擇題把想法和算式都寫出來，答案沒算對也可能有分數。'],
+mb:['回到課本例題，確定每一步都懂，再寫試題。','題目很長時，先把數字和條件抄成一小張表。','圖形和比例的題目，先畫圖標上數字。','多選題從第一個選項慢慢算，前面常常是後面的線索。','選填題要整題全對才有分，算完再檢查一次。'],
+sci:['先補「學過但忘了」的單元，完全不懂的先放後面。','看圖表先看標題、座標軸和單位，再用一句話說出它在講什麼。','實驗題練習找出：改變什麼、測量什麼、什麼保持不變。','文字題第一句先回答問題，再寫理由。','混合題要自己動手寫過，只看詳解不算會。'],
+soc:['歷史先記事件的先後和原因，再記年份。','地理邊看地圖邊複習，把地名和特徵連在一起。','公民把容易混淆的概念兩兩並排，寫下差在哪裡；供需圖要會自己畫。','先弄清楚題目問什麼，再回資料裡找依據。','選擇題盡量 60 分鐘內寫完，非選擇題問什麼就答什麼，不用寫長。']};
+const EXS={
+chi:['題目問「不正確」的，先把那三個字圈起來','兩個選項很像時，回文章找依據，不靠印象','國寫先回答題目問的，再舉例子'],
+eng:['作文動筆前，先看清楚提示要寫什麼','翻譯寫完，檢查時態和單複數','不會的單字先跳過，看前後句猜意思'],
+ma:['看到對數，先確認真數大於 0','條件機率，先想清楚分母是什麼','答案算出來，代回題目檢查一次'],
+mb:['先看清楚題目問的是機率還是期望值','百分比題，先確認是跟誰比','卡住超過 3 分鐘，先做下一題'],
+sci:['看圖表先看橫軸、縱軸和單位','計算前先把單位換成一樣的','實驗題先找出「改變的是什麼」'],
+soc:['地圖題先看圖例和方位','歷史題先圈出年代，再看選項','看史料先想是誰寫的、立場是什麼']};
+const MATH={fix:['挑一個不熟的單元，重看觀念再做 5 題','整理常忘的公式，各做 1 題確認會用','重做最近錯的 5 題，不看解答'],mock:['挑錯最多的單元，再練 6 題','訂正最近一份考卷，分成「不會」和「粗心」','計時 50 分鐘，寫半回歷屆試題'],end:['看公式和錯題，不挑戰新難題','重做 3 題曾經粗心錯的題目'],short:['重算 2 題最近錯的題目','默寫 3 個常忘的公式，再對答案']};
+// fix：剩 15 天以上；mock：剩 6 到 14 天；end：最後 5 天；short：只有一節的短任務
+const TXT={ma:MATH,mb:MATH,
+chi:{fix:['挑一種常錯的閱讀題型，做 3 個題組','複習常錯的古文字詞 15 個','寫一題國寫，先列大綱再動筆'],mock:['計時 45 分鐘，寫半回國綜歷屆試題','訂正最近一份考卷，找出每題的依據','寫一題國寫，寫完檢查有沒有回答題目'],end:['重看國綜錯題和不熟的古文字詞','看自己寫過的國寫，記下可用的例子'],short:['看 10 個常錯的古文字詞','列一題國寫的大綱']},
+eng:{fix:['複習常錯的單字 30 個，各看一次例句','做 2 篇閱讀測驗，查清楚錯題的關鍵句','寫一篇作文，檢查時態和主詞動詞'],mock:['計時 50 分鐘，寫選擇題和混合題','訂正最近一份考卷，整理不會的單字','練翻譯 2 題，再列 1 篇作文大綱'],end:['重看錯過的單字和片語','看自己寫過的作文，記下常犯的錯'],short:['複習 20 個常錯的單字','練 1 題中翻英']},
+sci:{fix:['物理或化學挑一個不熟的單元，再做 5 題','生物或地科挑一個不熟的單元，再做 5 題','做 2 個探究與實作題組，練習讀圖表'],mock:['挑錯最多的單元，重看重點再做 5 題','訂正最近一份考卷，標出是哪個單元','計時 55 分鐘，寫半回歷屆試題'],end:['看物理、化學的公式和錯題','看生物、地科的圖表和錯題'],short:['挑一張圖表，用一句話說出重點','重看 2 題最近錯的題目']},
+soc:{fix:['歷史挑一個不熟的時期，畫簡單時間線','地理挑一個不熟的主題，配地圖複習','公民挑常混淆的概念，做 5 題確認'],mock:['挑錯最多的一科，重看重點再做 5 題','訂正最近一份考卷，分成觀念不清和看錯','計時 55 分鐘，寫半回歷屆試題'],end:['看歷史時間線和地理錯題','看公民易混淆的概念'],short:['挑兩個易混淆的概念，寫下差別','重看 2 題最近錯的題目']}};
+const SUB={chi:{n:'國文',d:23,f:90,q:'國綜'},eng:{n:'英文',d:23,f:100},ma:{n:'數學A',d:22,f:100},mb:{n:'數學B',d:24,f:100},sci:{n:'自然',d:22,f:110},soc:{n:'社會',d:24,f:110}};
+const EX=[[22,'09:20–11:00','數學A',['ma']],[22,'12:50–14:40','自然',['sci']],[23,'09:20–11:00','英文',['eng']],[23,'12:50–14:20','國文（國綜）',['chi']],[23,'15:20–16:50','國文（國寫）',['chi']],[24,'09:20–11:00','數學B',['mb']],[24,'12:50–14:40','社會',['soc']]];
+const BAG=['應試有效證件正本：身分證、有照片的健保卡、駕照、護照等，擇一','黑色 2B 軟心鉛筆、橡皮擦','黑色墨水的筆，筆尖約 0.5 到 0.7 mm','修正帶或修正液','直尺、三角板、量角器、圓規，只能有刻度和數字','一般手錶，不會響、沒有計算或連線功能'];
+// ===== 以下是程式 =====
+const KEY='gsat116v2',D1='2027-01-22',LAST='2027-01-24',WD='日一二三四五六',MOCK=[14,12,10,8,6];
+const SLOT={three:{am:'上午',pm:'下午',ev:'晚上'},period:{p1:'第 1–2 節',p2:'第 3–4 節',p3:'第 5–6 節',p4:'第 7 節',p5:'晚上'}};
+const UNIT={am:['n1','n2','n3','n4'],pm:['n5','n6','n7'],ev:['ev'],p1:['n1','n2'],p2:['n3','n4'],p3:['n5','n6'],p4:['n7'],p5:['ev']};
+const OVER={am:12,pm:17,ev:24,p1:10,p2:12,p3:15,p4:16,p5:24};
+const TO={three:{p1:'am',p2:'am',p3:'pm',p4:'pm',p5:'ev'},period:{am:'p1',pm:'p3',ev:'p5'}};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dt=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5),left=k=>gap(k,D1);
+const lab=k=>{const d=dt(k);return(d.getMonth()+1)+'/'+d.getDate()+'（'+WD[d.getDay()]+'）'};
+const hm=m=>{m=Math.round(m);return m<60?m+' 分':Math.floor(m/60)+' 小時'+(m%60?' '+m%60+' 分':'')};
+const nm=s=>s&&SUB[s]?SUB[s].n:'其他';
+
+const fresh=()=>({v:2,set:{lv:{chi:'2',eng:'2',ma:'2',mb:'0',sci:'2',soc:'2'},mode:'three',len:25,snd:false},ready:false,days:{},rem:[],log:{},bag:{},timer:null,id:1});
+let S=fresh(),stored=true,undoS=null,toastT,audio,last=today();
+let ui={};// 目前展開的東西：open 任務、edit 修改、tips 秘訣、ask 提醒、block 學校安排、add 新增、rem 提醒編輯、sub 秘訣科目
+const load=x=>{if(x&&x.v===2){const f=fresh();S=Object.assign(f,x,{set:Object.assign(f.set,x.set)})}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stored=false}};
+const D=k=>S.days[k]??={t:[],b:{}};
+const find=id=>{for(const k in S.days){const t=S.days[k].t.find(t=>t.id===id);if(t)return{t,k}}return null};
+const drop=t=>{const f=find(t.id);if(f)D(f.k).t=D(f.k).t.filter(x=>x!==f.t)};
+const slots=k=>{const a=Object.keys(SLOT[S.set.mode]);return k&&left(k)<=0?a.slice(-1):a};
+const sname=s=>SLOT[S.set.mode][s]||'';
+const sort=k=>{const o=slots();D(k).t.sort((a,b)=>o.indexOf(a.slot)-o.indexOf(b.slot))};
+const taken=(k,s)=>UNIT[s].filter(u=>u in D(k).b);
+const blocked=(k,s)=>taken(k,s).length===UNIT[s].length;
+const half=(k,s)=>s[0]==='p'&&s!=='pm'&&taken(k,s).length>0&&!blocked(k,s);
+const passed=(k,s)=>k<today()||k===today()&&new Date().getHours()>=OVER[s];
+const fullOK=(k,s)=>s==='am'?['p1','p2'].some(p=>!taken(k,p).length):s==='pm'?!taken(k,'p3').length:['p1','p2','p3'].includes(s)&&!taken(k,s).length;
+const phase=k=>left(k)>14?'fix':left(k)>5?'mock':'end';
+const w=s=>+S.set.lv[s]||0,subs=()=>Object.keys(SUB).filter(w);
+const text=(s,p)=>{const n=Object.values(S.days).flatMap(d=>d.t).filter(t=>t.s===s&&t.p===p).length,a=TXT[s][p];return a[n%a.length]};
+const make=(s,p,slot)=>{const x=text(s,p);return{id:S.id++,s,p,x,slot,m:0,done:false,c:x.startsWith('訂正')?1:0}};
+const keep=t=>t.done||t.own||t.ed||t.st||S.timer?.id===t.id;
+
+function build(){
+  const A=subs(),cr={},now=today();A.forEach(s=>cr[s]=0);
+  for(let k=now;k<LAST;k=add(k,1))D(k).t=D(k).t.filter(t=>keep(t)||(S.ready&&k===now&&passed(k,t.slot)));
+  const did=new Set(Object.values(S.days).flatMap(d=>d.t).filter(t=>t.full).map(t=>t.s));
+  const rank=[...A].sort((a,b)=>w(b)-w(a));let queue=rank.filter(s=>!did.has(s));
+  let due=false;
+  for(let k=now;k<LAST;k=add(k,1)){
+    const L=D(k).t,n=left(k);
+    if(n<=0){const sl=slots(k)[0],nx=dt(k).getDate()+1;A.filter(s=>SUB[s].d===nx&&!L.some(t=>t.s===s)&&!blocked(k,sl)).forEach(s=>L.push(make(s,'end',sl)));continue}
+    let free=slots(k).filter(s=>!passed(k,s)&&!blocked(k,s)&&!L.some(t=>t.slot===s));
+    const p=phase(k);
+    if(p==='mock'){
+      if(MOCK.includes(n))due=true;
+      if(L.some(t=>t.full))due=false;
+      if(!queue.length)queue=[...rank];
+      const f=due&&queue.length&&free.find(s=>fullOK(k,s));
+      if(f){
+        const s=queue.shift(),t={id:S.id++,s,p:'full',x:'限時 '+SUB[s].f+' 分鐘，寫一回'+(SUB[s].q||'')+'歷屆試題',slot:f,m:0,done:false,full:1};
+        L.push(t);free=free.filter(x=>x!==f);due=false;
+        const o=slots(),g=free.includes('p4')?'p4':free.find(x=>o.indexOf(x)>o.indexOf(f));
+        if(g){L.push({id:S.id++,s,p:'pair',x:'訂正剛寫完的試題，看懂為什麼錯',slot:g,m:0,done:false,c:1,pid:t.id});free=free.filter(x=>x!==g)}
+      }
+    }
+    for(const s of free){
+      if(!A.length)break;
+      const use=x=>L.filter(t=>t.s===x).length,min=Math.min(...A.map(use));
+      const wt=x=>w(x)*(n<=3&&SUB[x].d===22?3:1);
+      A.forEach(x=>cr[x]+=wt(x));
+      // 第 7 節，以及科目少時的最後一個時段，不限每科一次，讓較弱的科目多出現
+      const o=slots(),i=o.indexOf(s),prev=L.find(t=>t.slot===o[i-1])?.s,loose=A.length>1&&(s==='p4'||i===o.length-1&&A.length<=o.length-(S.set.mode==='period'?1:0));
+      const can=A.filter(x=>loose?x!==prev:use(x)===min);
+      const b=can.reduce((a,x)=>cr[x]>cr[a]?x:a);
+      cr[b]-=A.reduce((a,x)=>a+wt(x),0);
+      const sh=s==='p4'||half(k,s),t=make(b,sh?'short':p,s);if(sh)t.short=1;L.push(t);
+    }
+    sort(k);
+  }
+}
+// 任務 t 能不能放進某天某時段
+function fits(t,k,s){
+  if(left(k)<=0||passed(k,s)||blocked(k,s))return false;
+  if(t.full&&left(k)>5)return fullOK(k,s)&&!D(k).t.some(x=>x.full&&x.id!==t.id);
+  return t.short||t.pid?true:s!=='p4'&&!half(k,s);
+}
+// 往後挪：先找空位，再換同一科，最後換較穩的科目。每天件數不增加
+function move(t,from,idx=0){
+  const old=find(t.id),pair=t.full&&Object.values(S.days).flatMap(d=>d.t).find(x=>x.pid===t.id&&!x.done);
+  drop(t);if(pair)drop(pair);
+  const all=[];
+  for(let k=from;k<D1;k=add(k,1))slots(k).forEach((s,i)=>{if((k!==from||i>=idx)&&fits(t,k,s))all.push({k,s})});
+  const can=x=>!keep(x)&&!x.full&&!x.pid;
+  let hit=null;
+  for(const pool of t.full?[all.filter(c=>left(c.k)>5),all]:[all]){
+    for(const list of [pool.slice(0,9),pool]){
+      const at=c=>D(c.k).t.filter(x=>x.slot===c.s),one=c=>at(c).length===1&&can(at(c)[0])?at(c)[0]:null;
+      hit=list.find(c=>!at(c).length)||list.find(c=>one(c)?.s===t.s&&t.s)||list.filter(one).sort((a,b)=>(w(one(a).s)||9)-(w(one(b).s)||9))[0];
+      if(hit){at(hit).forEach(drop);break}
+    }
+    if(hit)break;
+  }
+  if(!hit){if(old)D(old.k).t.push(old.t);if(pair)D(old.k).t.push(pair);if(old)sort(old.k);return null}
+  const n={...t,slot:hit.s,own:1};delete n.drop;
+  if(left(hit.k)<=5&&!t.ed&&t.p!=='end'&&t.s){n.p='end';n.x=text(t.s,'end');n.c=0;delete n.full;delete n.pid}
+  D(hit.k).t.push(n);sort(hit.k);
+  if(pair&&n.full)move(pair,hit.k,slots().indexOf(hit.s)+1);
+  return hit.k;
+}
+const late=()=>Object.keys(S.days).filter(k=>k<today()).sort().flatMap(k=>S.days[k].t.filter(t=>!t.done&&!t.drop));
+
+function toast(x,u){clearTimeout(toastT);$('toast').innerHTML='<span>'+esc(x)+'</span>'+(u?'<button data-a="undo">復原</button>':'');$('toast').hidden=false;toastT=setTimeout(()=>$('toast').hidden=true,8000)}
+const mark=()=>undoS=JSON.stringify(S);
+
+// ----- 計時 -----
+const leftMs=()=>S.timer.paused?S.timer.left:S.timer.end-Date.now();
+function book(T,a,b){ // 把一段專注時間記進讀書紀錄，跨午夜就分成兩天
+  const f=find(T.id);if(b-a<2e4)return;if(f)f.t.m+=(b-a)/6e4;
+  while(a<b){const k=key(new Date(a)),e=Math.min(b,dt(add(k,1)).getTime()),L=S.log[k]??={},s=T.s||'x';L[s]=(L[s]||0)+(e-a)/6e4;a=e}
+}
+function credit(){const T=S.timer;if(T&&T.seg&&(T.mode==='focus'||T.mode==='exam'))book(T,T.seg,Math.min(Date.now(),T.end))}
+const quit=()=>{credit();S.timer=null};
+function run(id,mode,len){
+  const f=find(id);if(f)f.t.st=1;if(S.set.snd)try{audio??=new AudioContext();audio.resume()}catch(e){}
+  S.timer={id,mode,len,s:f?.t.s||'',seg:Date.now(),end:Date.now()+len*6e4};
+}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/60))+':'+pad(s%60)};
+function beep(){if(S.set.snd)try{[0,.4,.8].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+d;o.frequency.value=620;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.35)})}catch(e){}}
+function card(){
+  const T=S.timer;if(!T)return'';
+  const f=find(T.id),n=f?(f.t.s?nm(f.t.s)+'　':'')+esc(f.t.x):'';
+  if(T.mode==='end')return'<p><b>'+(T.was==='rest'?'休息結束':'時間到了')+'</b><br><span class="m">'+n+'</span></p><div class="row">'+(f&&!f.t.done?'<button class="go" data-a="fin">這件做完了</button>':'')+(T.was==='focus'?'<button class="ln" data-a="rest">休息 5 分鐘</button>':'')+(T.was==='exam'?'':'<button class="ln" data-a="again">再來一次</button>')+'<button data-a="stop">關閉</button></div>';
+  const e=new Date(Date.now()+leftMs());
+  return'<div class="m">'+(T.mode==='rest'?'休息一下':(T.mode==='exam'?'考試計時　':'番茄鐘　')+n)+'</div><div class="bar" style="align-items:center"><span class="clk sf" id="clk">'+mmss(leftMs())+'</span><span class="row"><button class="go" data-a="pause">'+(T.paused?'繼續':'暫停')+'</button><button data-a="stop">結束</button></span></div><div class="m">'+(T.paused?'已暫停':pad(e.getHours())+':'+pad(e.getMinutes())+' 結束。手機鎖住時可能不會提醒，時間會照算。')+'</div>';
+}
+const tm=()=>'<div id="tm" class="box"'+(S.timer?'':' hidden')+'>'+card()+'</div>';
+const paint=()=>{const e=$('tm');if(e){e.hidden=!S.timer;e.innerHTML=card()}};
+
+// ----- 畫面零件 -----
+const opt=(a,v)=>a.map(([x,n,off])=>'<option value="'+x+'"'+(x===v?' selected':'')+(off?' disabled':'')+'>'+n+'</option>').join('');
+const subOpt=v=>opt([...subs().map(s=>[s,nm(s)]),...(v&&!w(v)?[[v,nm(v)]]:[]),['','其他']],v);
+const slotOpt=(k,v)=>opt(slots(k).map(s=>[s,sname(s)+(blocked(k,s)?'（學校有安排）':''),blocked(k,s)]),v);
+const dayOpt=v=>{const a=[];for(let k=today()<v?today():v;k<LAST;k=add(k,1))a.push([k,lab(k)]);return opt(a,v)};
+function editForm(t,k){return'<form class="form" data-f="edit" data-id="'+t.id+'"><label>科目<select id="es">'+subOpt(t.s)+'</select></label><label>內容<input type="text" id="ex" maxlength="80" value="'+esc(t.x)+'" data-was="'+esc(t.x)+'"></label><div class="two"><label>日期<select id="ed">'+dayOpt(k)+'</select></label><label>時段<select id="el">'+slotOpt(k,t.slot)+'</select></label></div><div class="row"><button class="go">儲存</button><button type="button" data-a="close">取消</button><button type="button" data-a="del" data-id="'+t.id+'">刪除</button></div></form>'}
+function remForm(s,x,id){return'<form class="form" data-f="rem" data-id="'+(id||'')+'"><label>科目<select id="rs">'+opt(subs().concat(s&&!w(s)?[s]:[]).map(a=>[a,nm(a)]),s)+'</select></label><label>看到什麼，就先做什麼<input type="text" id="rx" maxlength="80" value="'+esc(x)+'"></label><div class="m">可以直接點範例來用，再改成自己的話：</div><div class="ex" id="rex">'+exs(s)+'</div><div class="row"><button class="go">儲存</button><button type="button" data-a="close">'+(id?'取消':'跳過')+'</button>'+(id?'<button type="button" data-a="remdel" data-id="'+id+'">刪除</button>':'')+'</div></form>'}
+const exs=s=>(EXS[s]||[]).map(x=>'<button type="button" data-a="useex" data-x="'+esc(x)+'">'+esc(x)+'</button>').join('');
+const tips=s=>'<ol class="tips">'+TIPS[s].map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+function task(t,open){
+  if(ui.edit===t.id)return'<li class="tk" style="display:block">'+editForm(t,today())+'</li>';
+  return'<li class="tk'+(t.done?' dn':'')+'"><button class="ck" data-a="done" data-id="'+t.id+'" aria-pressed="'+t.done+'" aria-label="完成：'+esc(t.x)+'"><i>'+(t.done?'✓':'')+'</i></button><div><button class="nm" data-a="open" data-id="'+t.id+'" aria-expanded="'+open+'"><b>'+nm(t.s)+'</b><span class="m">'+sname(t.slot)+'</span><br>'+esc(t.x)+'</button>'+
+  (open?'<div class="row">'+(S.timer?.id===t.id?'':'<button class="go" data-a="start" data-id="'+t.id+'">'+(t.full?'開始考試計時':'開始專注')+'</button>')+'<button data-a="edit" data-id="'+t.id+'">修改</button>'+(left(today())>1?'<button data-a="later" data-id="'+t.id+'">改天做</button>':'')+(t.s?'<button data-a="tips" data-id="'+t.id+'" aria-expanded="'+(ui.tips===t.id)+'">怎麼讀？</button>':'')+(t.c?'<button data-a="ask" data-id="'+t.id+'">寫一句提醒</button>':'')+'</div>'+(ui.tips===t.id?tips(t.s):''):'')+'</div></li>';
+}
+function remList(order,edit){return order.map(s=>{const a=S.rem.filter(r=>r.s===s);return a.length?'<div class="rm"><b>'+nm(s)+'</b><div>'+a.map(r=>ui.rem===r.id?remForm(r.s,r.x,r.id):edit?'<button class="nm sf" data-a="remedit" data-id="'+r.id+'">'+esc(r.x)+'</button>':'<div class="sf" style="padding:7px 0;font-size:18px;overflow-wrap:anywhere">'+esc(r.x)+'</div>').join('')+'</div></div>':''}).join('')}
+// 考前提醒的順序：接下來最快要考的科目在最前面，考完的在最後
+function soon(){const n=new Date(),r=s=>{const e=EX.find(e=>e[3].includes(s)&&new Date(2027,0,e[0],+e[1].slice(6,8),+e[1].slice(9))>n);return e?e[0]*100+ +e[1].slice(0,2):9999};return Object.keys(SUB).sort((a,b)=>r(a)-r(b))}
+const warn=()=>stored?'':'<div class="box">這個瀏覽器目前不能保存進度，關掉就會消失。請改用 Safari 或 Chrome 開啟，並關閉無痕模式。</div>';
+function sleep(){const n=left(today()),end=Math.max(0,...subs().map(s=>SUB[s].d));
+  return n>14?'今晚 12 點前睡，明天比較有精神':n>7?'今晚 11 點半前睡，早上固定時間起床':n>1?'今晚 11 點前睡，早上照考試的時間起床':n===1?'東西收好就早點休息，睡不著也沒關係，躺著就好':dt(today()).getDate()<end?'今天考完的先放下，早點睡':''}
+
+// ----- 四個分頁 -----
+const V={
+today(){
+  const k=today(),n=left(k);
+  if(k>LAST)return'<h1>學測結束了，辛苦了</h1><p>先好好休息。成績公布日期是 2 月 25 日。</p>';
+  const top='<div class="top"><div><div class="m">'+(dt(k).getMonth()+1)+' 月 '+dt(k).getDate()+' 日　星期'+WD[dt(k).getDay()]+'</div><h1>'+(n>0?'距離學測':'學測')+'</h1></div><div class="num sf">'+(n>0?n+'<small> 天</small>':'<small>第 </small>'+(1-n)+'<small> 天</small>')+'</div></div>';
+  if(!S.ready)return top+'<div style="height:28px"></div>'+setup();
+  const L=D(k).t,o=late(),d=L.filter(t=>t.done).length,first=ui.open??L.find(t=>!t.done)?.id;
+  const ex=EX.filter(e=>n<=0&&e[0]===dt(k).getDate()&&e[3].some(w));
+  return top+'<p class="say sf">'+(SAY[k]||'不知道從哪裡開始，就從最短的那件事開始。')+'</p>'+
+  (ex.length?'<div class="box"><b>今天考試</b>'+ex.map(e=>'<div>'+e[1]+'　'+e[2]+'</div>').join('')+'<div class="m">開始 20 分鐘後不能入場。</div></div>':'')+
+  (o.length&&n>0?'<div class="box"><p>'+(o.length>3?'前幾天有些事沒做完，沒關係。':'之前有 '+o.length+' 件沒做完，沒關係。')+'</p><div class="row"><button class="go" data-a="resched">幫我重排</button><button class="ln" data-a="letgo">放下，往前走</button></div></div>':'')+
+  (ui.ask?'<div class="box"><p><b>今天的錯題裡，最想提醒考前的自己什麼？</b></p>'+remForm(ui.ask,'')+'</div>':'')+
+  (L.length?'<div class="bar"><h3>'+(d===L.length?'今天的事都做完了':'今天的 '+L.length+' 件事')+'</h3><span class="m">完成 '+d+' 件</span></div><ul>'+L.map(t=>task(t,!t.done&&t.id===first)).join('')+'</ul>':n>0?'<p>今天沒有排任務。想讀的話，可以到「計畫」頁自己加一件。</p>':'')+tm()+
+  (n<=5?'<h2>考前提醒</h2>'+(S.rem.length?remList(soon()):'<p class="m">還沒有寫提醒。想到什麼，可以到「筆記」頁寫一句。</p>'):'')+
+  (sleep()?'<p class="m" style="margin-top:22px">☾　'+sleep()+'</p>':'')+warn();
+},
+plan(){
+  if(!S.ready)return'<h1>還沒有計畫</h1>'+setup();
+  const day=k=>{const L=D(k).t;return'<section class="day"><div class="bar"><b>'+lab(k)+(k===today()?' 今天':'')+'</b><span class="m">'+(left(k)>0?'剩 '+left(k)+' 天':'考試日')+'</span></div>'+slots(k).map(s=>{
+    const b=taken(k,s),all=blocked(k,s),id=k+s,notes=[...new Set(b.map(u=>D(k).b[u]).filter(Boolean))].join('、');
+    const seg=S.set.mode==='period'&&b.length&&!all?'第 '+b.map(u=>u[1]).join('、')+' 節':'';
+    if(ui.block===id)return'<div class="sl sc"><span class="no">'+sname(s)+'</span><form class="form" data-f="block" data-k="'+k+'" data-s="'+s+'"><b>學校有安排</b>'+(S.set.mode==='period'&&UNIT[s].length>1?UNIT[s].map(u=>'<label class="ck2" style="border:0;display:flex"><input type="checkbox" data-u="'+u+'"'+(b.length&&!b.includes(u)?'':' checked')+'>第 '+u[1]+' 節</label>').join(''):'')+'<label>備註（可不填）<input type="text" id="bn" maxlength="40" placeholder="例如：老師複習英文" value="'+esc(notes)+'"></label><div class="row"><button class="go">儲存</button><button type="button" data-a="close">取消</button>'+(b.length?'<button type="button" data-a="unblock" data-k="'+k+'" data-s="'+s+'">拿掉安排</button>':'')+'</div></form></div>';
+    return'<div class="sl'+(all?' sc':'')+'"><button data-a="block" data-k="'+k+'" data-s="'+s+'" aria-label="'+lab(k)+sname(s)+'，標記學校有安排">'+sname(s)+'</button><div>'+(b.length?'<div class="no">'+seg+'學校有安排'+(notes?'<div class="m">'+esc(notes)+'</div>':'')+'</div>':'')+
+    L.filter(t=>t.slot===s).map(t=>ui.edit===t.id?editForm(t,k):'<div class="'+(t.done?'dn':'')+'"><button class="nm" data-a="edit" data-id="'+t.id+'"><b>'+nm(t.s)+'</b>'+esc(t.x)+'</button></div>').join('')+(!b.length&&!L.some(t=>t.slot===s)?'<div class="no m">空著</div>':'')+'</div></div>'}).join('')+
+    (ui.add===k?'<form class="form" data-f="add" data-k="'+k+'"><label>科目<select id="as">'+subOpt(subs()[0])+'</select></label><label>內容<input type="text" id="ax" maxlength="80"></label><label>時段<select id="al">'+slotOpt(k,slots(k).find(s=>!blocked(k,s)))+'</select></label><div class="row"><button class="go">加入</button><button type="button" data-a="close">取消</button></div></form>':'<button data-a="add" data-k="'+k+'">＋ 自己加一件</button>')+'</section>'};
+  const ks=[];for(let k=today();k<LAST;k=add(k,1))ks.push(k);
+  const old=Object.keys(S.days).sort().filter(k=>k<today()&&S.days[k].t.length);
+  return'<h1>到考試前的計畫</h1><div class="sw" role="group" aria-label="排法">'+[['three','三時段'],['period','節次']].map(([v,n])=>'<button data-a="mode" data-v="'+v+'" aria-pressed="'+(S.set.mode===v)+'">'+n+'</button>').join('')+'</div><p class="m">點任務可以修改。點「'+Object.values(SLOT[S.set.mode])[0]+'」這類時段，可以標成學校有安排。</p>'+(S.timer?tm():'')+
+  (old.length?'<details><summary>之前的紀錄</summary>'+old.map(k=>'<div class="sl"><span class="no m">'+lab(k)+'</span><div class="no">'+S.days[k].t.map(t=>'<div class="'+(t.done?'m':'')+'">'+(t.done?'✓ ':'')+nm(t.s)+'　'+esc(t.x)+'</div>').join('')+'</div></div>').join('')+'</details>':'')+ks.map(day).join('')+
+  '<h2>設定</h2><details'+(ui.set?' open':'')+'><summary data-a="setopen">科目強弱、番茄鐘和聲音</summary>'+setup()+'</details>'},
+notes(){
+  const s=ui.sub||subs()[0]||'chi',tot={},T=today();
+  for(const k in S.log)for(const a in S.log[k])tot[a]=(tot[a]||0)+S.log[k][a];
+  const max=Math.max(1,...Object.values(tot)),sum=k=>Object.values(S.log[k]||{}).reduce((a,b)=>a+b,0);
+  const wk=[...Array(7)].map((_,i)=>add(T,i-6)),wm=Math.max(1,...wk.map(sum));
+  const hb=(n,v,m)=>'<div class="hb"><span>'+n+'</span><i style="width:'+v/m*100+'%"></i><span>'+(v?hm(v):'—')+'</span></div>';
+  return'<div class="bar"><h1>考前提醒</h1><button data-a="remnew">＋ 寫一句</button></div>'+(S.timer?tm():'')+(ui.rem==='new'?remForm(s,''):'')+(S.rem.length?remList(Object.keys(SUB),true):ui.rem==='new'?'':'<p class="m">訂正完，挑一句最想提醒考前自己的話。最後 5 天會出現在「今天」頁。</p>')+
+  '<h2>各科小秘訣</h2><div class="chips">'+Object.keys(SUB).map(x=>'<button data-a="sub" data-v="'+x+'" aria-pressed="'+(x===s)+'">'+nm(x)+'</button>').join('')+'</div>'+tips(s)+
+  '<h2>讀書紀錄</h2><p>今天讀了 '+hm(sum(T))+'，完成 '+(S.days[T]?.t.filter(t=>t.done).length||0)+' 件</p>'+(Object.keys(tot).length?'<h3>各科累計</h3>'+Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([a,v])=>hb(a==='x'?'其他':nm(a),v,max)).join('')+'<h3>最近 7 天</h3>'+wk.map(k=>hb(lab(k),sum(k),wm)).join(''):'')+'<p class="m" style="margin-top:10px">只計算有開計時的時間，實際讀的可能更多。</p>'},
+exam(){
+  return'<h1>考程</h1><p class="m">每節開始前 5 分鐘響預備鈴，響了才能入場。</p>'+(S.timer?tm():'')+[22,23,24].map(d=>'<h3>1 月 '+d+' 日（'+WD[new Date(2027,0,d).getDay()]+'）</h3>'+EX.filter(e=>e[0]===d).map(e=>'<div class="et"><span>'+e[1]+'</span><span>'+e[2]+(S.ready&&!e[3].some(w)?' <span class="m">你沒有選考</span>':'')+'</span></div>').join('')).join('')+
+  '<h2>要帶的東西</h2>'+BAG.map((b,i)=>'<label class="ck2"><input type="checkbox" id="b'+i+'" data-bag="'+i+'"'+(S.bag[i]?' checked':'')+'>'+b+'</label>').join('')+
+  '<h2>試場規定</h2><ul class="fx"><li><b>學生證不能當應試證件。</b></li><li>開始 20 分鐘後不能入場，60 分鐘內不能離場。</li><li>手機、智慧手錶、耳機要完全關機，放在臨時置物區，鬧鐘也要關。</li><li>計算機不能帶到座位。</li><li>開始鈴響後，先在答題卷簽全名。結束鈴響完就停筆，雙手離開桌面。</li><li>1 月 5 日公布應考資訊與試場。1 月 21 日下午 2 到 4 點可以去看試場。</li></ul>'+
+  '<h2>計分規則</h2><ul class="fx"><li>單選題和選填題答錯不倒扣，不會也不要空白。</li><li>多選題每個選項分開算。五個選項錯 1 個得五分之三，錯 2 個得五分之一，整題空白是 0 分。</li><li>數學選填題要整題的空格全對才給分。</li><li>選擇題和作圖題用 2B 鉛筆，其他非選擇題用黑筆。</li></ul>'+
+  '<h2>壓力很大的時候</h2><p>找導師、輔導室或信任的人聊聊，也可以撥 <b>1925</b> 安心專線，24 小時免費。</p><p class="m">考程與規定整理自大考中心 116 學年度考試簡章，如有異動，以<a href="https://www.ceec.edu.tw" style="color:inherit">大考中心網站</a>公告為準。</p>'}
+};
+function setup(){
+  return'<h1>'+(S.ready?'各科強弱':'先選各科的狀況')+'</h1><p class="m">較弱的科目會排多一點。</p>'+Object.keys(SUB).map(s=>'<fieldset><legend>'+nm(s)+'</legend><div class="seg">'+[['0','不考'],['3','較弱'],['2','普通'],['1','穩定']].map(([v,n])=>'<label><input type="radio" name="'+s+'" id="'+s+v+'" data-lv="'+s+'" value="'+v+'"'+((ui.lv||S.set.lv)[s]===v?' checked':'')+'><span>'+n+'</span></label>').join('')+'</div></fieldset>').join('')+
+  '<div class="row" style="margin:14px 0"><button class="go" data-a="make">'+(S.ready?'用新的強弱重排':'排出我的計畫')+'</button></div>'+
+  (S.ready?'<h3>番茄鐘</h3><div class="form"><label>專注多久<select id="len">'+opt([15,25,40,50].map(n=>[n,n+' 分鐘']),S.set.len)+'</select></label></div><label class="ck2"><input type="checkbox" id="snd"'+(S.set.snd?' checked':'')+'>時間到時發出聲音</label><p style="margin-top:14px"><button class="ln" data-a="reset">清除全部資料</button></p>':'')+
+  '<p class="m">不用登入。資料只存在這個瀏覽器裡，換手機、換瀏覽器或清除瀏覽資料就看不到。如果是從 LINE 點開的，建議先改用 Safari 或 Chrome 開啟再開始。</p>'+(S.ready?'':warn())}
+
+const tab=()=>{const h=location.hash.slice(1);return Object.hasOwn(V,h)?h:'today'};
+function draw(focus){
+  $('app').innerHTML=V[tab()]();
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(focus)document.querySelector(focus)?.focus();
+}
+const busy=()=>ui.edit||ui.ask||ui.block||ui.add||ui.rem||ui.lv;
+function tick(){
+  night();
+  if(today()!==last){last=today();if(busy())toast('換日了，存好後會更新今天的內容');else{ui={};draw()}}
+  const T=S.timer;if(!T||T.mode==='end')document.title='學測倒數讀書計畫';
+  if(!T||T.mode==='end'||T.paused)return;
+  if(leftMs()<=0){credit();S.timer={id:T.id,s:T.s,mode:'end',was:T.mode};undoS=null;save();beep();document.title='時間到';const at=$('tm')?.contains(document.activeElement);toast(T.mode==='rest'?'休息結束':'時間到了');if(busy())paint();else draw();if(at)$('tm').querySelector('button')?.focus();return}
+  if($('clk'))$('clk').textContent=mmss(leftMs());document.title=mmss(leftMs())+' '+(T.mode==='rest'?'休息':'專注');
+}
+const finish=t=>{if(S.timer?.id===t.id)quit();t.done=true;ui={};if(t.c&&t.s)ui.ask=t.s};
+const A={
+  done(d){const{t}=find(+d.id);mark();if(t.done)t.done=false;else finish(t)},
+  open(d){const id=+d.id;ui={open:ui.open===id?0:id}},
+  start(d){const{t}=find(+d.id);quit();run(t.id,t.full?'exam':'focus',t.full?SUB[t.s].f:S.set.len);ui={open:t.id};return'#tm button'},
+  edit(d){ui={edit:+d.id,open:ui.open};return'#ex'},
+  close(){ui={open:ui.open,sub:ui.sub}},
+  tips(d){const id=+d.id;ui.tips=ui.tips===id?0:id;ui.open=id},
+  ask(d){ui={ask:find(+d.id).t.s,open:+d.id};return'#rx'},
+  del(d){mark();const{t}=find(+d.id);if(S.timer?.id===t.id)quit();if(t.full){const p=Object.values(S.days).flatMap(x=>x.t).find(x=>x.pid===t.id&&!x.done);if(p)drop(p)}drop(t);ui={};toast('已刪除',1)},
+  later(d){mark();const{t}=find(+d.id);if(S.timer?.id===t.id)quit();const k=move(t,add(today(),1));ui={};toast(k?'已改到 '+lab(k):'後面都排滿了，先留在今天',k)},
+  resched(){mark();const L=late();let n=0;for(const t of L){const f=find(t.id);if(!f||f.k>=today())continue;if(move(t,today()))n++;else t.drop=1}
+    late().forEach(t=>t.drop=1);ui={};toast(n?'已經排進接下來幾天':'後面都排滿了，先放下',1)},
+  letgo(){mark();late().forEach(t=>t.drop=1);toast('好，往前走',1)},
+  mode(d){if(S.set.mode===d.v)return;mark();S.set.mode=d.v;for(const k in S.days)S.days[k].t.forEach(t=>t.slot=TO[d.v][t.slot]||t.slot);build();for(const k in S.days)sort(k);ui={};toast('已切換，做完的和自己改過的都保留',1)},
+  block(d){ui={block:d.k+d.s};return'#bn'},
+  unblock(d){mark();UNIT[d.s].forEach(u=>delete D(d.k).b[u]);ui={};toast('已拿掉學校安排',1)},
+  add(d){ui={add:d.k};return'#ax'},
+  remnew(){ui={rem:'new',sub:ui.sub};return'#rx'},remedit(d){ui={rem:+d.id,sub:ui.sub};return'#rx'},
+  remdel(d){mark();S.rem=S.rem.filter(r=>r.id!==+d.id);ui={sub:ui.sub};toast('已刪除',1)},
+  useex(d){$('rx').value=d.x;$('rx').focus();return false},
+  sub(d){ui={sub:d.v}},setopen(){ui.set=!ui.set;return false},
+  make(){const lv=ui.lv||S.set.lv;if(!Object.values(lv).some(v=>+v)){toast('至少要選一科');return false}
+    mark();const again=S.ready;S.set.lv={...lv};build();S.ready=true;ui={};if(again)toast('已重排，做完的和自己改過的都保留',1);else{location.hash='today';scrollTo(0,0)}},
+  reset(){mark();S=fresh();ui={};toast('已清除全部資料',1);scrollTo(0,0)},
+  undo(){if(undoS)S=JSON.parse(undoS);undoS=null;ui={};$('toast').hidden=true},
+  pause(){const T=S.timer;if(T.paused){T.seg=Date.now();T.end=T.seg+T.left;T.paused=false}else{T.left=leftMs();credit();T.seg=0;T.paused=true}paint();return false},
+  stop(){quit();if(busy()){paint();return false}},
+  rest(){run(S.timer.id,'rest',5);paint();return false},again(){run(S.timer.id,'focus',S.set.len);paint();return false},
+  fin(){mark();const f=find(S.timer.id);if(f)finish(f.t);S.timer=null}
+};
+const F={
+  edit(d){const f=find(+d.id),x=$('ex').value.trim(),k=$('ed').value,sl=$('el').value,t=f.t;if(!x||!sl)return;
+    const mv=k!==f.k||sl!==t.slot,same=x===t.x&&$('es').value===t.s,pr=t.full&&same&&mv&&Object.values(S.days).flatMap(d=>d.t).find(p=>p.pid===t.id&&!p.done);
+    if(t.full&&same&&mv&&!(left(k)>5&&fullOK(k,sl)&&!D(k).t.some(o=>o.full&&o.id!==t.id))){toast(left(k)<=5?'最後 5 天不排整回試題，可以把內容改成看錯題':'整回試題要排在完整的上午或下午，一天最多一回');return false}
+    mark();
+    if(x!==t.x||$('es').value!==t.s){if(t.full||t.pid)delete t.full,delete t.pid;t.c=x.startsWith('訂正')?1:0;t.x=x;t.s=$('es').value;t.p=''}
+    t.ed=1;t.slot=sl;delete t.drop;if(k!==f.k){drop(t);D(k).t.push(t)}sort(k);
+    if(pr){const p=find(pr.id),o=slots();if(p.k<k||p.k===k&&o.indexOf(pr.slot)<=o.indexOf(sl))move(pr,k,o.indexOf(sl)+1)}
+    toast('已儲存',1)},
+  add(d){const x=$('ax').value.trim();if(!x||!$('al').value)return;mark();D(d.k).t.push({id:S.id++,s:$('as').value,p:'',x,slot:$('al').value,m:0,done:false,ed:1,c:x.startsWith('訂正')?1:0});sort(d.k);toast('已加入',1)},
+  rem(d){const x=$('rx').value.trim();if(!x)return false;mark();const s=$('rs').value,r=S.rem.find(r=>r.id===+d.id);if(r){r.x=x;r.s=s}else S.rem.push({id:S.id++,s,x});toast('已存進考前提醒',1)},
+  block(d,el){
+    const us=[...el.querySelectorAll('[data-u]')],pick=us.length?us.filter(e=>e.checked).map(e=>e.dataset.u):UNIT[d.s],b=D(d.k).b,note=$('bn').value.trim();mark();
+    UNIT[d.s].forEach(u=>pick.includes(u)?b[u]=note:delete b[u]);
+    const at=D(d.k).t.filter(t=>t.slot===d.s&&!t.done),i=slots(d.k).indexOf(d.s)+1;let gone=0,stay=0;
+    at.forEach(t=>{
+      if(blocked(d.k,d.s)||t.full&&!fullOK(d.k,d.s)){if(S.timer?.id===t.id)quit();if(!move(t,d.k,i)){if(keep(t))stay++;else{drop(t);gone++}}}
+      else if(half(d.k,d.s)&&!keep(t)&&!t.short&&!t.pid&&t.s){t.x=text(t.s,'short');t.p='short';t.short=1;t.c=0}
+    });
+    toast(stay?'已標記。有 '+stay+' 件後面排不下，先留在原處，可以點它改時間':gone?'已標記，有 '+gone+' 件排不下，先放下':at.length?'已標記，任務也調整好了':'已標記',1)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a!=='undo'&&undoS&&!['useex','setopen'].includes(b.dataset.a)){undoS=null;$('toast').hidden=true}
+  const r=A[b.dataset.a](b.dataset);save();if(r!==false)draw(r||'[data-a="'+b.dataset.a+'"]'+(b.dataset.id?'[data-id="'+b.dataset.id+'"]':'')+(b.dataset.v?'[data-v="'+b.dataset.v+'"]':''))});
+document.addEventListener('submit',e=>{e.preventDefault();const el=e.target;undoS=null;const empty=[...el.querySelectorAll('#ex,#ax,#rx')].find(i=>!i.value.trim());if(empty){toast('先寫點內容再儲存');empty.focus();return}
+  if(F[el.dataset.f](el.dataset,el)===false)return;ui={sub:ui.sub};save();draw()});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.lv){ui.lv={...(ui.lv||S.set.lv),[d.lv]:t.value};if(!S.ready){S.set.lv=ui.lv;ui.lv=null}}
+  else if(d.bag)S.bag[d.bag]=t.checked;else if(t.id==='len')S.set.len=+t.value;else if(t.id==='snd')S.set.snd=t.checked;
+  else if(t.id==='ed'){const v=$('el').value;$('el').innerHTML=slotOpt(t.value,slots(t.value).includes(v)&&!blocked(t.value,v)?v:slots(t.value).find(s=>!blocked(t.value,s)));return}
+  else if(t.id==='es'){const x=$('ex');if(t.value&&x.value===x.dataset.was)x.value=x.dataset.was=text(t.value,phase($('ed').value));return}
+  else if(t.id==='rs'){$('rex').innerHTML=exs(t.value);return}else return;save()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&busy()){A.close();draw()}});
+addEventListener('hashchange',()=>{ui={};draw();scrollTo(0,0)});
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{load(JSON.parse(e.newValue))}catch(x){return}undoS=null;if(!busy())draw()});
+document.addEventListener('visibilitychange',()=>document.hidden||tick());
+const start=d=>{load(d?.S);try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}save();draw();tick();setInterval(tick,500)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
